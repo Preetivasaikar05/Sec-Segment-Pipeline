@@ -228,4 +228,4 @@ Stated plainly so nobody has to find them:
 
 Source: SEC *Financial Statement and Notes Data Sets*, public domain US government data. Figures are **as filed** and are not investment advice. Databricks Free Edition is for non-commercial use, which this portfolio project is.
 
-**Author:** YOUR NAME · [LinkedIn](PASTE-YOUR-LINKEDIN-URL) · [GitHub](https://github.com/Preetivasaikar05/Sec-Segment-Pipeline)
+**Author:** PREETI VASAIKAR · https://www.linkedin.com/in/preeti-vasaikar/ · [GitHub](https://github.com/Preetivasaikar05/Sec-Segment-Pipeline)
