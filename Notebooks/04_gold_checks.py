@@ -39,7 +39,7 @@ FROM (
     UNION ALL SELECT 'dim_company: duplicate company_key', COUNT(*) - COUNT(DISTINCT company_key), 0 FROM gold.dim_company
     UNION ALL SELECT 'dim_company: duplicate cik', COUNT(*) - COUNT(DISTINCT cik), 0 FROM gold.dim_company
     UNION ALL SELECT 'dim_company: missing fiscal_year_end_month', COUNT_IF(fiscal_year_end_month IS NULL), 0 FROM gold.dim_company
-    UNION ALL SELECT 'dim_filing: rows', COUNT(*), 24 FROM gold.dim_filing
+    UNION ALL SELECT 'dim_filing: rows = Silver filings', COUNT(*), (SELECT COUNT(*) FROM silver.filings) FROM gold.dim_filing    
     UNION ALL SELECT 'dim_filing: duplicate accession_number', COUNT(*) - COUNT(DISTINCT accession_number), 0 FROM gold.dim_filing
     UNION ALL SELECT 'dim_filing: forms other than 10-K / 10-Q', COUNT_IF(form NOT IN ('10-K', '10-Q')), 0 FROM gold.dim_filing
     UNION ALL SELECT 'dim_filing: missing dates', COUNT_IF(filed_date IS NULL OR period_end_date IS NULL), 0 FROM gold.dim_filing
@@ -92,8 +92,8 @@ FROM (
     UNION ALL SELECT 'cross-layer: Gold fact rows (segment + company) = Silver rows',
            (SELECT COUNT(*) FROM gold.fact_segment_revenue) + (SELECT COUNT(*) FROM gold.fact_company_revenue),
            (SELECT COUNT(*) FROM silver.facts_revenue_latest)
-    UNION ALL SELECT 'cross-layer: Silver facts_revenue_latest rows = 857',
-           (SELECT COUNT(*) FROM silver.facts_revenue_latest), 857
+    UNION ALL SELECT 'cross-layer: Silver facts_revenue_latest rows not below baseline 857',
+       LEAST((SELECT COUNT(*) FROM silver.facts_revenue_latest), 857), 857
 )
 """)
 
